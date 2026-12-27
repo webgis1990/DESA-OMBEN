@@ -5,9 +5,9 @@
 <style>
 :root{--t:#14332d;--a:#e8c547}html,body{height:100%;margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:#1d2a27}
 body{display:flex;flex-direction:column}header{background:var(--t);color:#fff;padding:9px 14px;border-bottom:4px solid var(--a);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-h1{font:700 19px Georgia,serif;margin:0}header p{margin:0;font-size:12.5px}input{padding:7px 10px;border:0;border-radius:4px;width:230px;max-width:70vw}
+h1{font:700 19px Georgia,serif;margin:0}header p{margin:0;font-size:12.5px}#q{padding:7px 10px;border:0;border-radius:4px;width:230px;max-width:70vw}
 #map{flex:1}.box{background:#fff;border:1px solid #9aa8a4;border-radius:4px;padding:8px 10px}
-#leg{width:215px;max-height:62vh;overflow:auto}#leg summary{font-weight:700;cursor:pointer}#leg label{display:flex;gap:7px;align-items:center;margin:3px 0}
+#leg input{width:15px;height:15px;margin:0;flex:none}#leg{width:215px;max-height:calc(100vh - 150px);overflow:auto}#leg summary{font-weight:700;cursor:pointer}#leg label{display:flex;gap:7px;align-items:center;margin:3px 0}
 #leg h4{margin:9px 0 3px}.s{width:18px;height:12px;flex:none}.ic{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #333;color:#fff;font:700 9px sans-serif;flex:none}
 .lbl{background:none;border:0;box-shadow:none;color:#fff;font-weight:700;text-shadow:0 0 3px #000,0 0 3px #000;text-align:center}.lbl:before{display:none}
 .leaflet-popup-content img{width:100%;border-radius:3px;cursor:zoom-in}.leaflet-popup-content h3{margin:0 0 6px;font-size:15px}td{padding:2px 8px 2px 0;vertical-align:top}
@@ -53,7 +53,7 @@ const leg=L.control({position:'topright'});leg.onAdd=()=>{const d=L.DomUtil.crea
  d.innerHTML='<summary>Legenda</summary><h4>Fasilitas umum</h4>'+K.map(k=>item(k[0],ic(k),k[0])).join('')+'<h4>Batas dan jaringan</h4>'+item('batas',ln('#ffe600'),'Batas desa')+item('dusun',ln('#8fe36b'),'Batas dusun')+item('jalan',ln('#b3261e'),'Jalan')+item('air',ln('#35d0f5'),'Perairan')+item('tetangga',ln('#bbb'),'Desa sekitar')+
  '<h4>Wilayah dusun</h4>'+Object.entries(W).map(([n,c])=>`<label><span class="s" style="background:${c}"></span>${n.replace('DUSUN','Dusun').replace(/[A-Z]{2,}/,w=>w[0]+w.slice(1).toLowerCase())}</label>`).join('')+
  '<p><small>Sumber: Batas wilayah BIG 2026; RBI 1:25.000; jalan Bappedalitbang Kab. Sampang 2026; survei lapangan 2026. KKN Desember 2026, Universitas Nazhatut Thullab Al-Muafa Sampang.</small></p>';
- d.onchange=e=>{const g=e.target.dataset.g;e.target.checked?G[g].addTo(map):map.removeLayer(G[g])};L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);return d};
+ d.onchange=e=>{const g=e.target.dataset.g;e.target.checked?G[g].addTo(map):map.removeLayer(G[g]);['batas','jalan','air'].forEach(k=>map.hasLayer(G[k])&&G[k].bringToFront())};L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);return d};
 ['tetangga','dusun','batas','jalan','air',...K.map(k=>k[0])].forEach(g=>G[g].addTo(map));leg.addTo(map);
 const home=()=>map.fitBounds(G.batas.getBounds(),{padding:[4,4]});home();
 const add=(pos,html,cls)=>{const c=L.control({position:pos});c.onAdd=()=>{const d=L.DomUtil.create('div',cls);d.innerHTML=html;L.DomEvent.disableClickPropagation(d);return d};c.addTo(map);return c.getContainer()};
